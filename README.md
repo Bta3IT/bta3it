@@ -23,18 +23,19 @@
 
 كل برنامج بيشتغل لوحده، من غير ما تنزّل الهاب. اللي محتاجه بس، نزّله من هنا:
 
-- **بحث** — ابحث عن أي برنامج شائع وثبّته بضغطة واحدة · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Finder.setup.bat)
-- **ضغط وتحويل الملفات** — صغّر حجم الملفات وحوّل الصيغ بدون برامج إضافية · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Edit.All.File.setup.bat)
-- **تحرير المساحة** — اعرف إيه اللي واخد مساحة جهازك وامسحه · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Free.up.space.setup.bat)
-- **التحديثات** — حدّث البرامج المثبتة عندك من مكان واحد · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Update.setup.bat)
-- **أدوات** — مجموعة أدوات صغيرة للاستخدام اليومي · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Tools.setup.bat)
-- **الفيديو والصوت** — تحويل وتحرير ملفات الفيديو والصوت · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Media.setup.bat)
-- **ترجمة** — ترجم النصوص بسرعة · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Translate.setup.bat)
-- **إيقاف تلقائي** — اقفل الجهاز في الوقت اللي تحدده · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Auto.Shutdown.setup.bat)
-- **الأقراص والاسترجاع** — استرجع الملفات المحذوفة · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Disks.setup.bat)
-- **تحميل** — نزّل الملفات بسرعة · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Download.setup.bat)
-- **PDF Studio** — أدوات متقدمة للتعامل مع PDF · [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.PDF.Studio.setup.bat)
-
+| التحميل | بيعمل إيه | البرنامج |
+| :---: | :--- | :--- |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Finder.setup.bat) | ابحث عن أي برنامج شائع على الإنترنت وثبّته على جهازك بضغطة واحدة من غير ما تدوّر | **بحث** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Edit.All.File.setup.bat) | صغّر حجم الملفات وحوّل الصيغ من صيغة لصيغة، صور ومستندات وملفات، بدون برامج إضافية | **ضغط وتحويل الملفات** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Free.up.space.setup.bat) | اعرف إيه اللي واخد مساحة القرص عندك بالتفصيل، وامسح اللي مش محتاجه بضغطة واحدة | **تحرير المساحة** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Update.setup.bat) | حدّث كل البرامج المثبتة عندك من مكان واحد، بدل ما تدوّر على كل برنامج لوحده | **التحديثات** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Tools.setup.bat) | مجموعة أدوات صغيرة بتخلص شغل يومي في ثواني، من غير ما تفتح حاجة تانية | **أدوات** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Media.setup.bat) | حوّل وعدّل ملفات الفيديو والصوت بسهولة، من غير برامج تحويل خارجية | **الفيديو والصوت** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Translate.setup.bat) | ترجم النصوص بسرعة من وإلى العربي، من غير ما تسيب البرنامج | **ترجمة** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Auto.Shutdown.setup.bat) | اقفل الجهاز في الوقت اللي تحدده، عشان ينزل نايم وسايبه بيشتغل | **إيقاف تلقائي** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Disks.setup.bat) | استرجع الملفات المحذوفة من الهارد والأقراص الصلبة، وافحص حالة القرص | **الأقراص والاسترجاع** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Download.setup.bat) | نزّل الملفات بسرعة وأكمل التحميل اللي وقف، بسرعة أعلى من المتصفح | **تحميل** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.PDF.Studio.setup.bat) | أدوات متقدمة للتعامل مع PDF: دمج وتقسيم وضغط وتعديل الملفات | **PDF Studio** |
 
 وفي الهـاب: تعديل ملفات PDF، والتحكم عن بعد، وفي الشريط العلوي الساعة والتاريخ ودرجة الحرارة ومواقيت الصلاة مع إحصائيات المعالج والرام والقرص.
 
