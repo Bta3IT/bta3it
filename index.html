@@ -193,6 +193,72 @@ footer {
   .shot { margin: 0 0 46px; }
   .shot img { display:block; width:100%; height:auto; border-radius:16px; border:1px solid rgba(255,255,255,.09); box-shadow: 0 26px 70px rgba(0,0,0,.55); }
 </style>
+<style id="onescreen">
+body{padding:10px 14px;height:100vh;height:100dvh;min-height:0;overflow-y:auto}
+.wrap{height:100%;display:flex;flex-direction:column;gap:8px;max-width:1040px}
+.wrap>*{margin:0;flex:none}
+.hero{padding:10px 18px 12px}
+.hero h1{font-size:26px;line-height:1.15}
+.hero .sub{margin:3px 0 0;font-size:13px;line-height:1.4}
+.hero .btn{display:inline-block;margin-top:8px;padding:7px 28px;font-size:15px}
+.hero .meta{margin:6px 0 0;font-size:11.5px;line-height:1.5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .note{margin:4px 0 0;max-width:none;font-size:11px;line-height:1.4}
+.lang{top:8px}
+.wrap>.shot{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;margin:0}
+.shot img{width:auto;height:100%;max-width:100%;object-fit:contain;border:0;border-radius:10px;box-shadow:none}
+.sechead{margin:0 4px 4px;display:flex;align-items:baseline;justify-content:space-between}
+.sechead h2{font-size:14px}
+.sechead p{font-size:11px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pcard{padding:7px 10px;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;text-align:right}
+.pcard h3{font-size:12px;line-height:1.3}
+.pcard h3 .brand{font-size:9.5px;margin-right:3px}
+.pcard p{margin:0;font-size:10px;line-height:1.3;color:#8fa2c8}
+.pcard .txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.dl{margin:0;padding:3px 10px;font-size:11px;white-space:nowrap}
+footer{padding:4px 2px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+footer .links a{padding:4px 11px;font-size:11.5px}
+footer .ver{margin:0;padding-left:2px;font-size:11px;white-space:nowrap}
+@media (max-width:760px){
+ body{padding:7px 8px}
+ .wrap{gap:6px}
+ .hero{padding:30px 10px 10px}
+ .lang{top:5px}
+ .hero h1{font-size:22px}
+ .hero .sub{font-size:12px}
+ .hero .btn{display:block;margin-top:8px;padding:8px 16px;font-size:14px}
+ .hero .meta{font-size:10.5px;gap:6px;margin-top:5px}
+ .hero .note{font-size:10.5px;line-height:1.35}
+ .wrap>.shot{flex:1 1 auto;max-height:none;min-height:40px}
+ .sechead h2{font-size:13px}.sechead p{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .pcard{padding:5px 8px;gap:4px}
+ .pcard h3{font-size:11.5px}
+ .pcard h3 .brand{display:none}
+ .pcard p{font-size:10.5px}
+ .dl{padding:3px 9px;font-size:11px}
+ footer{flex-direction:row;align-items:center;justify-content:space-between}
+ footer .ver{font-size:10.5px}
+ footer .links a{padding:3px 9px;font-size:10.5px}
+}
+@media (max-width:760px) and (max-height:730px){
+ .wrap>.shot{display:none}
+ .hero{padding:20px 10px 8px}
+ .hero h1{font-size:20px}
+ .hero .sub{font-size:11.5px}
+ .hero .btn{padding:7px 14px;font-size:13.5px;margin-top:6px}
+ .hero .meta{font-size:10px;margin-top:4px}
+ .hero .note{font-size:9.5px;line-height:1.3}
+ .wrap{gap:5px}
+ .sechead h2{font-size:12.5px}
+ .grid{gap:4px}
+ .pcard{padding:4px 7px}
+ .pcard h3{font-size:10.5px}
+ .pcard p{font-size:9.5px}
+ .dl{padding:2px 8px;font-size:10px}
+ footer .ver,footer .links a{font-size:10px}
+}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -228,71 +294,27 @@ footer {
 
     <div class="grid">
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Finder</h3>
-        <p data-i18n="d_finder">دوّر على أي برنامج مشهور وثبّته بضغطة واحدة</p>
-        <a class="dl" data-key="finder" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Finder.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Finder</h3><p data-i18n="d_finder">دوّر على أي برنامج مشهور وثبّته بضغطة واحدة</p></div><a class="dl" data-key="finder" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Finder.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Edit All File</h3>
-        <p data-i18n="d_editAllFile">اضغط حجم الملفات، حوّل الصيغ، وعدّل PDF</p>
-        <a class="dl" data-key="editAllFile" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Edit.All.File.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Edit All File</h3><p data-i18n="d_editAllFile">اضغط حجم الملفات، حوّل الصيغ، وعدّل PDF</p></div><a class="dl" data-key="editAllFile" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Edit.All.File.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Free up space</h3>
-        <p data-i18n="d_freeUpSpace">شوف إيه اللي واخد مساحة جهازك، وامسح المكرر</p>
-        <a class="dl" data-key="freeUpSpace" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Free.up.space.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Free up space</h3><p data-i18n="d_freeUpSpace">شوف إيه اللي واخد مساحة جهازك، وامسح المكرر</p></div><a class="dl" data-key="freeUpSpace" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Free.up.space.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Update</h3>
-        <p data-i18n="d_update">حدّث ويندوز ومتجر مايكروسوفت وكل برامجك من مكان واحد</p>
-        <a class="dl" data-key="update" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Update.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Update</h3><p data-i18n="d_update">حدّث ويندوز ومتجر مايكروسوفت وكل برامجك من مكان واحد</p></div><a class="dl" data-key="update" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Update.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Tools</h3>
-        <p data-i18n="d_tools">كود QR، كلمات سر، سرعة النت، ومانع إعلانات</p>
-        <a class="dl" data-key="tools" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Tools.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Tools</h3><p data-i18n="d_tools">كود QR، كلمات سر، سرعة النت، ومانع إعلانات</p></div><a class="dl" data-key="tools" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Tools.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Media</h3>
-        <p data-i18n="d_media">حوّل وقصّ الفيديو والصوت، واعمل GIF</p>
-        <a class="dl" data-key="media" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Media.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Media</h3><p data-i18n="d_media">حوّل وقصّ الفيديو والصوت، واعمل GIF</p></div><a class="dl" data-key="media" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Media.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Translate</h3>
-        <p data-i18n="d_translate">ترجم نص أو صورة أو ملف Word أو PDF</p>
-        <a class="dl" data-key="translate" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Translate.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Translate</h3><p data-i18n="d_translate">ترجم نص أو صورة أو ملف Word أو PDF</p></div><a class="dl" data-key="translate" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Translate.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Auto Shutdown</h3>
-        <p data-i18n="d_autoShutdown">حدّد وقت والجهاز يقفل لوحده، مرة أو كل يوم</p>
-        <a class="dl" data-key="autoShutdown" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Auto.Shutdown.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Auto Shutdown</h3><p data-i18n="d_autoShutdown">حدّد وقت والجهاز يقفل لوحده، مرة أو كل يوم</p></div><a class="dl" data-key="autoShutdown" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Auto.Shutdown.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Disks</h3>
-        <p data-i18n="d_disks">الأقراص والبارتيشنز، واسترجاع الملفات المحذوفة</p>
-        <a class="dl" data-key="disks" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Disks.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Disks</h3><p data-i18n="d_disks">الأقراص والبارتيشنز، واسترجاع الملفات المحذوفة</p></div><a class="dl" data-key="disks" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Disks.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>Download</h3>
-        <p data-i18n="d_download">نزّل فيديوهات وأغاني وملفات بسرعة</p>
-        <a class="dl" data-key="download" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Download.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>Download</h3><p data-i18n="d_download">نزّل فيديوهات وأغاني وملفات بسرعة</p></div><a class="dl" data-key="download" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Download.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
-      <article class="pcard">
-        <h3><span class="brand">Bta3 IT</span>PDF Studio</h3>
-        <p data-i18n="d_pdfStudio">محرر PDF وكل أدواته، من غير الـHub</p>
-        <a class="dl" data-key="pdfStudio" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.PDF.Studio.setup.bat"><span data-i18n="dl">تحميل</span></a>
-      </article>
+      <article class="pcard"><div class="txt"><h3><span class="brand">Bta3 IT</span>PDF Studio</h3><p data-i18n="d_pdfStudio">محرر PDF وكل أدواته، من غير الـHub</p></div><a class="dl" data-key="pdfStudio" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.PDF.Studio.setup.bat"><span data-i18n="dl">تحميل</span></a></article>
 
     </div>
   </section>
@@ -469,6 +491,15 @@ var TEXT = {
 
   setLang("ar");
 })();
+</script>
+<script>
+/* يصغّر الصفحة لو الشاشة قصيرة، عشان مفيش سكرول */
+(function(){var w=document.querySelector('.wrap');
+function fit(){w.style.zoom=1;var s=getComputedStyle(document.body),a=innerHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom),n=w.offsetHeight;if(n>a)w.style.zoom=a/n;}
+addEventListener('load',fit);addEventListener('resize',fit);
+document.querySelector('.shot img').addEventListener('load',fit);
+document.querySelector('.lang').addEventListener('click',function(){setTimeout(fit,0)});
+if(document.fonts)document.fonts.ready.then(fit);fit();})();
 </script>
 </body>
 </html>
