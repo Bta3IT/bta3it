@@ -21,23 +21,23 @@
 
 ## البرامج
 
-كل برنامج بيشتغل لوحده، من غير ما تنزّل الهاب. اللي محتاجه بس، نزّله من هنا:
+كل برنامج بيشتغل لوحده، من غير ما تنزّل الهاب:
 
 | التحميل | بيعمل إيه | البرنامج |
-| :---: | :--- | :--- |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Finder.setup.bat) | ابحث عن أي برنامج شائع على الإنترنت وثبّته على جهازك بضغطة واحدة من غير ما تدوّر | **بحث** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Edit.All.File.setup.bat) | صغّر حجم الملفات وحوّل الصيغ من صيغة لصيغة، صور ومستندات وملفات، بدون برامج إضافية | **ضغط وتحويل الملفات** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Free.up.space.setup.bat) | اعرف إيه اللي واخد مساحة القرص عندك بالتفصيل، وامسح اللي مش محتاجه بضغطة واحدة | **تحرير المساحة** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Update.setup.bat) | حدّث كل البرامج المثبتة عندك من مكان واحد، بدل ما تدوّر على كل برنامج لوحده | **التحديثات** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Tools.setup.bat) | مجموعة أدوات صغيرة بتخلص شغل يومي في ثواني، من غير ما تفتح حاجة تانية | **أدوات** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Media.setup.bat) | حوّل وعدّل ملفات الفيديو والصوت بسهولة، من غير برامج تحويل خارجية | **الفيديو والصوت** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Translate.setup.bat) | ترجم النصوص بسرعة من وإلى العربي، من غير ما تسيب البرنامج | **ترجمة** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Auto.Shutdown.setup.bat) | اقفل الجهاز في الوقت اللي تحدده، عشان ينزل نايم وسايبه بيشتغل | **إيقاف تلقائي** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Disks.setup.bat) | استرجع الملفات المحذوفة من الهارد والأقراص الصلبة، وافحص حالة القرص | **الأقراص والاسترجاع** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Download.setup.bat) | نزّل الملفات بسرعة وأكمل التحميل اللي وقف، بسرعة أعلى من المتصفح | **تحميل** |
-| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.PDF.Studio.setup.bat) | أدوات متقدمة للتعامل مع PDF: دمج وتقسيم وضغط وتعديل الملفات | **PDF Studio** |
+| :---: | ---: | ---: |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Finder.setup.bat) | ابحث عن أي برنامج وثبّته بضغطة واحدة | **بحث** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Edit.All.File.setup.bat) | صغّر الملفات وحوّل الصيغ | **ضغط وتحويل الملفات** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Free.up.space.setup.bat) | اعرف إيه اللي واخد مساحة جهازك | **تحرير المساحة** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Update.setup.bat) | حدّث برامجك من مكان واحد | **التحديثات** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Tools.setup.bat) | أدوات صغيرة للاستخدام اليومي | **أدوات** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Media.setup.bat) | تحويل وتحرير الفيديو والصوت | **الفيديو والصوت** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Translate.setup.bat) | ترجم النصوص بسرعة | **ترجمة** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Auto.Shutdown.setup.bat) | اقفل الجهاز في وقت تحدده | **إيقاف تلقائي** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Disks.setup.bat) | استرجع الملفات المحذوفة | **الأقراص والاسترجاع** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.Download.setup.bat) | نزّل الملفات بسرعة | **تحميل** |
+| [تحميل](https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.PDF.Studio.setup.bat) | أدوات متقدمة للتعامل مع PDF | **PDF Studio** |
 
-وفي الهـاب: تعديل ملفات PDF، والتحكم عن بعد، وفي الشريط العلوي الساعة والتاريخ ودرجة الحرارة ومواقيت الصلاة مع إحصائيات المعالج والرام والقرص.
+وفي الهـاب: تعديل ملفات PDF، والتحكم عن بعد، والساعة ودرجة الحرارة ومواقيت الصلاة وإحصائيات الجهاز.
 
 ## المتطلبات
 
