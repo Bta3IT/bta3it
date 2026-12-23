@@ -95,6 +95,16 @@ h1 { margin: 0; font-size: 46px; font-weight: 800; line-height: 1.15; letter-spa
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 3px solid #eef2ff; outline-offset: 3px; }
+.btn-ghost {
+  margin-top: 12px;
+  padding: 12px 32px;
+  background-color: transparent;
+  color: #34d9a8;
+  border: 2px solid rgba(52, 217, 168, 0.55);
+  box-shadow: none;
+  font-size: 17px;
+}
+.btn-ghost:hover { background-color: rgba(52, 217, 168, 0.10); filter: none; }
 .meta { margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: #8fa2c8; line-height: 1.9; }
 .note { margin: 22px auto 0; max-width: 560px; font-size: 13px; font-weight: 400; color: #6b7a9a; line-height: 1.95; }
 
@@ -201,6 +211,7 @@ body{padding:10px 14px;height:100vh;height:100dvh;min-height:0;overflow-y:auto}
 .hero h1{font-size:26px;line-height:1.15}
 .hero .sub{margin:3px 0 0;font-size:13px;line-height:1.4}
 .hero .btn{display:inline-block;margin-top:8px;padding:7px 28px;font-size:15px}
+ .hero .btn-ghost{margin-top:6px;padding:6px 22px;font-size:13px}
 .hero .meta{margin:6px 0 0;font-size:11.5px;line-height:1.5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .hero .note{margin:4px 0 0;max-width:none;font-size:11px;line-height:1.4}
 .lang{top:8px}
@@ -273,6 +284,7 @@ footer .ver{margin:0;padding-left:2px;font-size:11px;white-space:nowrap}
     <p class="sub" data-i18n="sub">كل أدوات جهازك في برنامج واحد</p>
 
     <a class="btn" data-key="hub" href="https://github.com/Bta3IT/bta3it/releases/latest/download/Bta3.IT.setup.bat" data-i18n="btn">تحميل Bta3 IT</a>
+    <a class="btn btn-ghost" data-i18n="mbtn" href="mobile.html">افتح صفحة الموبايل — من غير تحميل</a>
 
     <ul class="meta">
       <li data-i18n="line1">ويندوز 10 و 11 · 64 بت</li>
@@ -381,6 +393,7 @@ var TEXT = {
   ar: {
     sub: "كل أدوات جهازك في برنامج واحد",
     btn: "تحميل Bta3 IT",
+    mbtn: "افتح صفحة الموبايل — من غير تحميل",
     line1: "ويندوز 10 و 11 · 64 بت",
     line2: "تحميل مباشر من GitHub Releases",
     note: "قد يعرض ويندوز تنبيه عند أول تشغيل، لأن البرنامج لسه مش موقّع رقمياً. اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».",
@@ -405,6 +418,7 @@ var TEXT = {
   en: {
     sub: "All your PC tools in one app",
     btn: "Download Bta3 IT",
+    mbtn: "Open the mobile page — nothing to install",
     line1: "Windows 10 & 11 · 64-bit",
     line2: "Direct download from GitHub Releases",
     note: 'Windows may show a warning on first run, because the app is not code-signed yet. Click "More info", then "Run anyway".',
