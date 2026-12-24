@@ -387,28 +387,46 @@ function b3inject(html){
     sendOs(osFromUa(),'');
   })();
 
+  var geoDone=false;
   function geo(url,map){
     return fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(map);
   }
   function sendGeo(g){
+    if(geoDone) return;
     if(!g) return;
     if(!(g.country||g.city||g.lat)) return;
+    geoDone=true;
     post({kind:'geo',sid:sid,src:'IP',country:g.country||'',city:g.city||'',lat:g.lat||'',lon:g.lon||''});
   }
-  geo('https://ipapi.co/json/',function(g){
-    if(!g||g.error) throw new Error('a');
-    return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
-  }).then(sendGeo).catch(function(){
-    geo('https://ipwho.is/',function(g){
+  // every lookup failed: the source is still IP, and the column should say so rather than stay empty
+  function geoFail(){
+    if(geoDone) return;
+    geoDone=true;
+    post({kind:'geo',sid:sid,src:'IP'});
+  }
+  var GEOS=[
+    ['https://ipapi.co/json/',function(g){
+      if(!g||g.error) throw new Error('a');
+      return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
+    }],
+    ['https://ipwho.is/',function(g){
       if(!g||g.success===false) throw new Error('b');
       return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
-    }).then(sendGeo).catch(function(){
-      geo('https://get.geojs.io/v1/ip/geo.json',function(g){
-        if(!g||!g.latitude) throw new Error('c');
-        return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
-      }).then(sendGeo).catch(function(){});
-    });
-  });
+    }],
+    ['https://get.geojs.io/v1/ip/geo.json',function(g){
+      if(!g||!g.latitude) throw new Error('c');
+      return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
+    }],
+    ['https://ipinfo.io/json',function(g){
+      if(!g||!g.ip) throw new Error('d');
+      var ll=String(g.loc||'').split(',');
+      return {country:g.country||'',city:g.city||'',lat:ll[0]||'',lon:ll[1]||''};
+    }]
+  ];
+  (function next(i){
+    if(i>=GEOS.length || geoDone){ if(!geoDone) geoFail(); return; }
+    geo(GEOS[i][0],GEOS[i][1]).then(sendGeo).catch(function(){ next(i+1); });
+  })(0);
 
   // a real fix from the page: the coordinates go up, the city is named on the server
   window.bta3Geo=function(lat,lon){
