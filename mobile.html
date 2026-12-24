@@ -345,9 +345,24 @@ function b3inject(html){
 
   // the visit goes out at once, but without an OS: Chrome freezes the version in the UA,
   // so a UA guess must never overwrite the real version that arrives a moment later
-  post({kind:'visit',sid:sid,page:pageName(),dev:(/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop'),
+  function deviceName(){
+    if(/iPad/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'Tablet';
+    if(/Mobi|Android|iPhone|iPod/i.test(ua)) return 'Mobile';
+    return 'Desktop';
+  }
+  post({kind:'visit',sid:sid,page:pageName(),dev:deviceName(),
         model:'',os:'',browser:browserName(),
         ref:(document.referrer?document.referrer.replace(/^https?:\/\//,'').split('/')[0]:'')});
+
+  // a machine with a battery that is not full is a laptop, not a desktop
+  try{
+    if(deviceName()==='Desktop' && navigator.getBattery){
+      navigator.getBattery().then(function(b){
+        if(!b) return;
+        if(b.level < 0.99 || b.charging === false) post({kind:'vos',sid:sid,dev:'Laptop'});
+      }).catch(function(){});
+    }
+  }catch(e){}
 
   (function(){
     var sent=false;
