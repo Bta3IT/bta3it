@@ -298,8 +298,8 @@ function b3inject(html){
   var EP='https://script.google.com/macros/s/AKfycbyOA4AK3kBYAwb2Jb1Vgi81_Ryahq4nfjXHAmXMoo6bSS-VmZx-SR5sBx97ISrpOTOh/exec';
   var sid;
   try{
-    sid=sessionStorage.getItem('bta3_sid');
-    if(!sid){ sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8); sessionStorage.setItem('bta3_sid',sid); }
+    sid=localStorage.getItem('bta3_vid');
+    if(!sid){ sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8); localStorage.setItem('bta3_vid',sid); }
   }catch(e){ sid='t'+Date.now().toString(36); }
 
   function post(o){
@@ -395,7 +395,7 @@ function b3inject(html){
     });
   });
 
-  // the visitor taps the location button on the page: that grant is the one we record
+  // a real fix from the page: the coordinates go up, the city is named on the server
   window.bta3Geo=function(lat,lon){
     if(lat==null||lon==null) return;
     post({kind:'geo',sid:sid,src:'GPS',lat:(+lat).toFixed(4),lon:(+lon).toFixed(4)});
