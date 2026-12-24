@@ -377,16 +377,85 @@ var PT={}, HIJ=null, nextKey="", nextAt=null, WX=null;
 function pad(n){ return (n<10?"0":"")+n; }
 function L(a,e){ return isEn() ? e : a; }
 function coords(){
-  var lat=30.0444, lon=31.2357;
-  try{ var lc=localStorage.getItem("b3loc"); if(lc){ var o=JSON.parse(lc); lat=o.lat; lon=o.lon; } }catch(e){}
-  return {lat:lat, lon:lon};
+  var lat=30.0444, lon=31.2357, cc="EG";
+  try{ var lc=localStorage.getItem("b3loc"); if(lc){ var o=JSON.parse(lc);
+    if(o.lat!=null){ lat=o.lat; lon=o.lon; } if(o.cc){ cc=o.cc; } } }catch(e){}
+  return {lat:lat, lon:lon, cc:cc};
+}
+var MTH={EG:5,SA:4,AE:16,KW:9,QA:10,BH:8,OM:8,YE:8,JO:23,IQ:8,SY:8,PS:5,LB:5,
+         SD:5,LY:5,TN:3,DZ:3,MA:3,MR:3,TR:13,PK:1,IN:1,BD:1,AF:1,ID:11,MY:11,
+         SG:11,BN:11,GB:3,FR:12,DE:3,NL:3,BE:3,SE:3,NO:3,DK:3,ES:3,IT:3,US:2,CA:2};
+function method(cc){ return MTH[cc] || 3; }
+var TZ={
+ "Africa/Cairo":["EG",30.0444,31.2357], "Asia/Riyadh":["SA",24.7136,46.6753],
+ "Asia/Dubai":["AE",25.2048,55.2708], "Asia/Kuwait":["KW",29.3759,47.9774],
+ "Asia/Qatar":["QA",25.2854,51.5310], "Asia/Bahrain":["BH",26.2285,50.5860],
+ "Asia/Muscat":["OM",23.5880,58.3829], "Asia/Aden":["YE",12.7855,45.0187],
+ "Asia/Amman":["JO",31.9539,35.9106], "Asia/Baghdad":["IQ",33.3152,44.3661],
+ "Asia/Beirut":["LB",33.8938,35.5018], "Asia/Damascus":["SY",33.5138,36.2765],
+ "Asia/Gaza":["PS",31.5017,34.4668], "Asia/Hebron":["PS",31.5326,35.0998],
+ "Africa/Khartoum":["SD",15.5007,32.5599], "Africa/Tripoli":["LY",32.8872,13.1913],
+ "Africa/Tunis":["TN",36.8065,10.1815], "Africa/Algiers":["DZ",36.7538,3.0588],
+ "Africa/Casablanca":["MA",33.5731,-7.5898], "Europe/Istanbul":["TR",41.0082,28.9784],
+ "Asia/Karachi":["PK",24.8607,67.0011], "Asia/Kolkata":["IN",28.6139,77.2090],
+ "Asia/Calcutta":["IN",28.6139,77.2090], "Asia/Dhaka":["BD",23.8103,90.4125],
+ "Asia/Jakarta":["ID",-6.2088,106.8456], "Asia/Kuala_Lumpur":["MY",3.1390,101.6869],
+ "Asia/Singapore":["SG",1.3521,103.8198], "Europe/London":["GB",51.5074,-0.1278],
+ "Europe/Paris":["FR",48.8566,2.3522], "Europe/Berlin":["DE",52.5200,13.4050],
+ "Europe/Amsterdam":["NL",52.3676,4.9041], "Europe/Brussels":["BE",50.8503,4.3517],
+ "Europe/Stockholm":["SE",59.3293,18.0686], "Europe/Madrid":["ES",40.4168,-3.7038],
+ "Europe/Rome":["IT",41.9028,12.4964], "America/New_York":["US",40.7128,-74.0060],
+ "America/Chicago":["US",41.8781,-87.6298], "America/Denver":["US",39.7392,-104.9903],
+ "America/Los_Angeles":["US",34.0522,-118.2437], "America/Toronto":["CA",43.6532,-79.3832],
+ "Australia/Sydney":["AU",-33.8688,151.2093]
+};
+function saveLoc(o){
+  try{ localStorage.setItem("b3loc", JSON.stringify(o)); }catch(e){ return; }
+  PT={}; HIJ=null; WX=null;
+  if(loadTimes()) paintBar();
+  loadWx();
+}
+function tzInfo(){
+  var tz="";
+  try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
+  return {tz:tz, cc:(TZ[tz]?TZ[tz][0]:"")};
+}
+function tzLoc(){
+  var i=tzInfo(), t=i.tz?TZ[i.tz]:null;
+  if(t) saveLoc({lat:t[1], lon:t[2], cc:t[0], tz:i.tz});
+}
+function ipLoc(){
+  fetch("https://ipwho.is/")
+    .then(function(r){ return r.json(); })
+    .then(function(o){
+      if(!o || !o.success || o.latitude==null){ tzLoc(); return; }
+      var i=tzInfo();
+      if(i.cc && o.country_code && i.cc!==o.country_code){ tzLoc(); return; }
+      saveLoc({lat:+o.latitude.toFixed(2), lon:+o.longitude.toFixed(2),
+               cc:(i.cc||o.country_code||"EG"), tz:i.tz});
+    })
+    .catch(function(){ tzLoc(); });
+}
+function geoInit(){
+  var has=false;
+  try{ has=!!localStorage.getItem("b3loc"); }catch(e){}
+  if(has) return;
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(p){
+      var i=tzInfo();
+      saveLoc({lat:+p.coords.latitude.toFixed(3), lon:+p.coords.longitude.toFixed(3), cc:(i.cc||"EG"), tz:i.tz});
+    }, function(){ ipLoc(); }, {enableHighAccuracy:false, timeout:8000, maximumAge:600000});
+    return;
+  }
+  ipLoc();
 }
 function loadTimes(){
   var d=new Date(), ds=pad(d.getDate())+"-"+pad(d.getMonth()+1)+"-"+d.getFullYear();
-  var ck="b3p2_"+ds;
+  var c0=coords();
+  var ck="b3p2_"+ds+"_"+Math.round(c0.lat*100)+"_"+Math.round(c0.lon*100);
   try{ var c=localStorage.getItem(ck); if(c){ var o=JSON.parse(c); PT=o.t; HIJ=o.h; return true; } }catch(e){}
   var c2=coords();
-  fetch("https://api.aladhan.com/v1/timings/"+ds+"?latitude="+c2.lat+"&longitude="+c2.lon+"&method=5")
+  fetch("https://api.aladhan.com/v1/timings/"+ds+"?latitude="+c2.lat+"&longitude="+c2.lon+"&method="+method(c2.cc))
     .then(function(r){ return r.json(); })
     .then(function(j){
       var t=j.data.timings, o={};
@@ -453,7 +522,7 @@ function tick(noPaint){
   var left=best-now;
   var hh=Math.floor(left/3600000), mm=Math.floor(left%3600000/60000), ss=Math.floor(left%60000/1000);
   var parts = hh>0 ? [[pad(hh)+":"+pad(mm),L("س","h")]]
-            : (mm>0 ? [["00:"+pad(mm),L("د","m")]] : [[ss,L("ث","s")]]);
+            : (mm>0 ? [["00:"+pad(mm),L("د","m")]] : [["00:"+pad(ss),L("ث","s")]]);
   var pel=document.getElementById("pleft"), grp=pel.querySelector("bdi");
   if(!grp){ pel.textContent=""; pel.appendChild(document.createTextNode(""));
     grp=document.createElement("bdi"); grp.setAttribute("dir","ltr"); pel.appendChild(grp); }
@@ -475,6 +544,7 @@ window.addEventListener("popstate", function(){
   go(n, false);
 });
 paint();
+geoInit();
 if(loadTimes()) paintBar();
 loadWx();
 setInterval(function(){ tick(); }, 1000);
@@ -484,7 +554,8 @@ document.getElementById("loc").addEventListener("click", function(){
   if(!navigator.geolocation){ alert(L("خدمة الموقع غير متاحة في هذا المتصفح","Location is not available in this browser")); return; }
   navigator.geolocation.getCurrentPosition(function(p){
     try{
-      localStorage.setItem("b3loc", JSON.stringify({lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2)}));
+      var pc="EG"; try{ var pr=JSON.parse(localStorage.getItem("b3loc")||"{}"); if(pr.cc) pc=pr.cc; }catch(e){}
+      localStorage.setItem("b3loc", JSON.stringify({lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2), cc:pc}));
       Object.keys(localStorage).forEach(function(k){ if(k.indexOf("b3p2_")===0) localStorage.removeItem(k); });
     }catch(e){}
     PT={}; HIJ=null; WX=null;
