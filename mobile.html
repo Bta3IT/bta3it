@@ -355,7 +355,7 @@ function b3inject(html){
       if(sent) return;
       if(!os && !model) return;
       sent=true;
-      var upd={kind:'visit',sid:sid};
+      var upd={kind:'vos',sid:sid};
       if(model) upd.model=model;
       if(os) upd.os=os;
       post(upd);
