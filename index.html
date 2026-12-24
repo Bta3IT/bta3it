@@ -532,7 +532,7 @@ if(document.fonts)document.fonts.ready.then(fit);fit();})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e4add7f5d2fb469796654c4991b822c3"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
-/* Bta3 IT - تسجيل الزيارات */
+/* Bta3 IT - visitor log */
 (function(){
   var EP='https://script.google.com/macros/s/AKfycbyOA4AK3kBYAwb2Jb1Vgi81_Ryahq4nfjXHAmXMoo6bSS-VmZx-SR5sBx97ISrpOTOh/exec';
   var sid;
@@ -549,13 +549,25 @@ if(document.fonts)document.fonts.ready.then(fit);fit();})();
     }catch(e){}
   }
   var ua=navigator.userAgent||'';
-  function osName(){
+
+  function osFromUa(){
     if(/Android/i.test(ua)){var m=ua.match(/Android\s([\d.]+)/);return 'Android'+(m?' '+m[1]:'');}
     if(/iPhone|iPad|iPod/i.test(ua)){var v=ua.match(/OS\s(\d+[_\d]*)/);return 'iOS'+(v?' '+v[1].replace(/_/g,'.'):'');}
     if(/Windows NT 10/i.test(ua))return 'Windows 10';
     if(/Windows/i.test(ua))return 'Windows';
     if(/Mac OS X/i.test(ua))return 'macOS';
     if(/Linux/i.test(ua))return 'Linux';
+    return '';
+  }
+  function osFromPlatform(p){
+    if(!p) return '';
+    var major=parseInt(String(p).split('.')[0],10);
+    if(!major) return '';
+    if(/Android/i.test(ua)) return 'Android '+major;
+    if(/iPhone|iPad|iPod/i.test(ua)) return 'iOS '+String(p).split('.').slice(0,2).join('.');
+    if(/Mac/i.test(ua)) return 'macOS '+String(p).split('.').slice(0,2).join('.');
+    if(/Windows/i.test(ua)) return major>=13?'Windows 11':'Windows 10';
+    if(/CrOS/i.test(ua)) return 'ChromeOS '+major;
     return '';
   }
   function browserName(){
@@ -569,25 +581,57 @@ if(document.fonts)document.fonts.ready.then(fit);fit();})();
     return '';
   }
   function pageName(){var p=location.pathname.split('/').pop();return p||'index.html';}
-  var base={kind:'visit',sid:sid,page:pageName(),dev:(/Mobi|Android|iPhone/i.test(ua)?'موبايل':'ديسكتوب'),model:'',os:osName(),browser:browserName(),
+  var base={kind:'visit',sid:sid,page:pageName(),dev:(/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop'),
+            model:'',os:osFromUa(),browser:browserName(),
             ref:(document.referrer?document.referrer.replace(/^https?:\/\//,'').split('/')[0]:'')};
   post(base);
 
   try{
     if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
-      navigator.userAgentData.getHighEntropyValues(['model']).then(function(v){
-        if(v&&v.model){ post({kind:'visit',sid:sid,model:v.model}); }
+      navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){
+        var upd={kind:'visit',sid:sid};
+        if(v&&v.model) upd.model=v.model;
+        var o=osFromPlatform(v&&v.platformVersion);
+        if(o) upd.os=o;
+        if(upd.model||upd.os) post(upd);
       }).catch(function(){});
     }
   }catch(e){}
 
+  function geo(url,map){
+    return fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(function(g){ return map(g); });
+  }
+  function sendGeo(g){
+    if(!g) return;
+    if(!(g.country||g.city||g.lat)) return;
+    post({kind:'geo',sid:sid,country:g.country||'',city:g.city||'',lat:g.lat||'',lon:g.lon||''});
+  }
   try{
-    fetch('https://ipwho.is/',{cache:'no-store'}).then(function(r){return r.json();}).then(function(g){
-      if(g&&g.success!==false){
-        post({kind:'geo',sid:sid,country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''});
-      }
-    }).catch(function(){});
+    geo('https://ipwho.is/',function(g){
+      if(!g||g.success===false) throw new Error('x');
+      return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
+    }).then(sendGeo).catch(function(){
+      geo('https://ipapi.co/json/',function(g){
+        if(!g||g.error) throw new Error('y');
+        return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
+      }).then(sendGeo).catch(function(){});
+    });
   }catch(e){}
+
+  function toolName(a){
+    var key=a.getAttribute('data-key')||'';
+    var card=a.closest?(a.closest('.pcard')||a.closest('.tile')):null;
+    var name='';
+    if(card){var h=card.querySelector('h3')||card.querySelector('b');
+      if(h) name=h.textContent.replace(/\s+/g,' ').trim().replace(/^Bta3\s*IT\s*/i,'');}
+    return name||key;
+  }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest?ev.target.closest('a.dl, a.tile'):null;
+    if(!a) return;
+    var t=toolName(a);
+    if(t) post({kind:'tool',sid:sid,tool:t});
+  },true);
 
   window.addEventListener('message',function(ev){
     var d=ev.data||{};
