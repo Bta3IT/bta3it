@@ -64,26 +64,20 @@ html.light .pl{color:#0e7490;background:rgba(29,78,216,.07);border-color:rgba(29
   animation:b3lamp 1.4s ease-in-out infinite}
 #bar.soon .pl{color:#fbbf24;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
 /* while the next prayer is close, a ring turns around the remaining time */
-@property --b3a{syntax:'<angle>';inherits:false;initial-value:0deg}
-#pleft{font-size:10.5px;padding-left:3px;padding-right:3px;display:inline-block;text-align:center;min-width:68px}
-#bar.soon #pleft{position:relative;border-color:transparent;padding-left:2px;padding-right:2px;
-  box-shadow:0 0 12px rgba(245,158,11,.55),inset 0 0 0 1px rgba(6,10,18,.5)}
-#bar.soon #info .l1{gap:4px}
-@supports ((-webkit-mask-composite:xor) or (mask-composite:exclude)){
-  #bar.soon #pleft::after{
-    content:'';position:absolute;inset:0;border-radius:5px;padding:2px;pointer-events:none;
-    background:conic-gradient(from var(--b3a),rgba(245,158,11,0) 0deg,rgba(245,158,11,0) 120deg,rgba(245,158,11,.38) 245deg,#f59e0b 322deg,#fde68a 352deg,rgba(253,230,138,0) 360deg);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;
-    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    mask-composite:exclude;
-    animation:b3ring 1.6s linear infinite}
-  html.light #bar.soon #pleft{box-shadow:0 0 12px rgba(180,85,45,.4),inset 0 0 0 1px rgba(255,255,255,.55)}
-  html.light #bar.soon #pleft::after{
-    background:conic-gradient(from var(--b3a),rgba(180,85,45,0) 0deg,rgba(180,85,45,0) 120deg,rgba(180,85,45,.38) 245deg,#d97706 322deg,#92400e 352deg,rgba(146,64,14,0) 360deg)}
-}
-@keyframes b3ring{from{--b3a:0deg}to{--b3a:360deg}}
-@media (prefers-reduced-motion:reduce){#bar.soon #pleft::after{animation:none}}
+/* while the next prayer is close, two amber segments chase each other around the line */
+#info .l1{position:relative;padding:6px 11px;border-radius:11px;margin-left:-11px}
+#info .l1 .pn,#info .l1 .pl{color:#4EE09A}
+#info .l1 .pl{background:transparent;border-color:transparent;box-shadow:none}
+#pring{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;opacity:0;transition:opacity .3s}
+#bar.soon #pring{opacity:1}
+#pring rect{fill:none;stroke:#FFD66B;stroke-width:2;stroke-linecap:round;
+  filter:drop-shadow(0 0 4px rgba(255,214,107,.85));
+  animation:b3ring 3.2s linear infinite}
+@keyframes b3ring{from{stroke-dashoffset:var(--b3per,120)}to{stroke-dashoffset:0}}
+#bar.soon #info .l1 .pn,#bar.soon #info .l1 .pl{color:#fff}
+html.light #info .l1 .pn,html.light #info .l1 .pl{color:#0f9b6c}
+html.light #bar.soon #info .l1 .pn,html.light #bar.soon #info .l1 .pl{color:#111a28}
+@media (prefers-reduced-motion:reduce){#pring rect{animation:none}}
 @keyframes b3lamp{0%,100%{opacity:1}50%{opacity:.3}}
 #bar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.07)}
 html.light #bar::after{background:#e6ecf5}
@@ -286,7 +280,7 @@ function b3inject(html){
 </head><body>
 <div id="bar">
   <div id="info">
-    <div class="l1"><span class="pn" id="pname"></span><span class="pt" id="ptime"></span><span class="pl" id="pleft"></span></div>
+    <div class="l1"><svg id="pring" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="9"/></svg><span class="pn" id="pname"></span><span class="pt" id="ptime"></span><span class="pl" id="pleft"></span></div>
     <div class="l2"><span id="ddate"></span><span id="dwx"></span></div>
   </div>
   <div id="btns">
@@ -490,7 +484,24 @@ function wmoText(c){
   else {ar="عاصفة";en="Storm";}
   return L(ar,en);
 }
-function paintBar(){
+window.addEventListener("resize",function(){try{sizeRing();}catch(e){}});
+function sizeRing(){
+  var l1=document.querySelector('#info .l1'), svg=document.getElementById('pring');
+  if(!l1||!svg) return;
+  var r=l1.getBoundingClientRect(); var w=Math.round(r.width), h=Math.round(r.height);
+  if(w<20||h<10) return;
+  var k=w+'x'+h; if(svg.getAttribute('data-k')===k) return;
+  svg.setAttribute('data-k',k);
+  svg.setAttribute('viewBox','0 0 '+w+' '+h); svg.setAttribute('width',w); svg.setAttribute('height',h);
+  var rw=w-2, rh=h-2, rad=10, rc=svg.querySelector('rect');
+  rc.setAttribute('x',1); rc.setAttribute('y',1);
+  rc.setAttribute('width',rw); rc.setAttribute('height',rh);
+  rc.setAttribute('rx',rad); rc.setAttribute('ry',rad);
+  var per=2*(rw-2*rad)+2*(rh-2*rad)+2*Math.PI*rad, seg=per*0.15;
+  rc.setAttribute('stroke-dasharray',seg.toFixed(1)+' '+(per/2-seg).toFixed(1));
+  rc.style.setProperty('--b3per',(per/2).toFixed(1));
+}
+function paintBar(){try{sizeRing();}catch(e){}
   var ds = "";
   if(HIJ){ ds = isEn() ? (HIJ.d+" "+HIJ.en+" "+HIJ.y+" AH") : (HIJ.d+" "+HIJ.ar+" "+HIJ.y+" هـ"); }
   var wx = WX ? ("· "+WX.t+"° "+wmoText(WX.c)) : "";
