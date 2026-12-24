@@ -452,7 +452,8 @@ function tick(noPaint){
   }
   var left=best-now;
   var hh=Math.floor(left/3600000), mm=Math.floor(left%3600000/60000), ss=Math.floor(left%60000/1000);
-  var parts = [[pad(hh)+":"+pad(mm),L("س","h")]];
+  var parts = hh>0 ? [[pad(hh)+":"+pad(mm),L("س","h")]]
+            : (mm>0 ? [[pad(mm),L("د","m")]] : [[ss,L("ث","s")]]);
   var pel=document.getElementById("pleft"), grp=pel.querySelector("bdi");
   if(!grp){ pel.textContent=""; pel.appendChild(document.createTextNode(""));
     grp=document.createElement("bdi"); grp.setAttribute("dir","ltr"); pel.appendChild(grp); }
