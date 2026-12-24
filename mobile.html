@@ -448,16 +448,15 @@ function tick(noPaint){
   for(var i=0;i<PR.length;i++) if(PR[i][0]===bk) row=PR[i];
   if(row){
     document.getElementById("pname").textContent = L(row[1],row[2]);
-    document.getElementById("ptime").textContent = PT[bk]||"";
+    document.getElementById("ptime").textContent = "";
   }
   var left=best-now;
   var hh=Math.floor(left/3600000), mm=Math.floor(left%3600000/60000), ss=Math.floor(left%60000/1000);
-  var parts = hh>0 ? [[hh,L("س","h")],[pad(mm),L("د","m")]]
-            : (mm>0 ? [[pad(mm),L("د","m")],[pad(ss),L("ث","s")]] : [[ss,L("ث","s")]]);
+  var parts = [[pad(hh)+":"+pad(mm),L("س","h")]];
   var pel=document.getElementById("pleft"), grp=pel.querySelector("bdi");
   if(!grp){ pel.textContent=""; pel.appendChild(document.createTextNode(""));
     grp=document.createElement("bdi"); grp.setAttribute("dir","ltr"); pel.appendChild(grp); }
-  pel.firstChild.data = "· " + L("باقي ","left ");
+  pel.firstChild.data = L(" بعد "," in ");
   grp.textContent="";
   for(var i=0;i<parts.length;i++){
     if(i) grp.appendChild(document.createTextNode(" "));
