@@ -65,7 +65,7 @@ html.light .pl{color:#0e7490;background:rgba(29,78,216,.07);border-color:rgba(29
 #bar.soon .pl{color:#fbbf24;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
 /* while the next prayer is close, a ring turns around the remaining time */
 @property --b3a{syntax:'<angle>';inherits:false;initial-value:0deg}
-#pleft{font-size:10.5px;padding-left:3px;padding-right:3px}
+#pleft{font-size:10.5px;padding-left:3px;padding-right:3px;display:inline-block;text-align:center;min-width:68px}
 #bar.soon #pleft{position:relative;border-color:transparent;padding-left:2px;padding-right:2px;
   box-shadow:0 0 12px rgba(245,158,11,.55),inset 0 0 0 1px rgba(6,10,18,.5)}
 #bar.soon #info .l1{gap:4px}
@@ -453,7 +453,7 @@ function tick(noPaint){
   var left=best-now;
   var hh=Math.floor(left/3600000), mm=Math.floor(left%3600000/60000), ss=Math.floor(left%60000/1000);
   var parts = hh>0 ? [[pad(hh)+":"+pad(mm),L("س","h")]]
-            : (mm>0 ? [[pad(mm),L("د","m")]] : [[ss,L("ث","s")]]);
+            : (mm>0 ? [["00:"+pad(mm),L("د","m")]] : [[ss,L("ث","s")]]);
   var pel=document.getElementById("pleft"), grp=pel.querySelector("bdi");
   if(!grp){ pel.textContent=""; pel.appendChild(document.createTextNode(""));
     grp=document.createElement("bdi"); grp.setAttribute("dir","ltr"); pel.appendChild(grp); }
