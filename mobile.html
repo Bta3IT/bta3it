@@ -564,6 +564,7 @@ setInterval(function(){ tick(); }, 1000);
 document.getElementById("loc").addEventListener("click", function(){
   if(!navigator.geolocation){ alert(L("خدمة الموقع غير متاحة في هذا المتصفح","Location is not available in this browser")); return; }
   navigator.geolocation.getCurrentPosition(function(p){
+    if(window.bta3Geo) window.bta3Geo(p.coords.latitude,p.coords.longitude);
     try{
       var pc="EG"; try{ var pr=JSON.parse(localStorage.getItem("b3loc")||"{}"); if(pr.cc) pc=pr.cc; }catch(e){}
       localStorage.setItem("b3loc", JSON.stringify({lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2), cc:pc}));
@@ -639,42 +640,64 @@ if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catc
     return '';
   }
   function pageName(){var p=location.pathname.split('/').pop();return p||'index.html';}
-  var base={kind:'visit',sid:sid,page:pageName(),dev:(/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop'),
-            model:'',os:osFromUa(),browser:browserName(),
-            ref:(document.referrer?document.referrer.replace(/^https?:\/\//,'').split('/')[0]:'')};
-  post(base);
 
-  try{
-    if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
-      navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){
-        var upd={kind:'visit',sid:sid};
-        if(v&&v.model) upd.model=v.model;
-        var o=osFromPlatform(v&&v.platformVersion);
-        if(o) upd.os=o;
-        if(upd.model||upd.os) post(upd);
-      }).catch(function(){});
+  // the visit goes out at once, but without an OS: Chrome freezes the version in the UA,
+  // so a UA guess must never overwrite the real version that arrives a moment later
+  post({kind:'visit',sid:sid,page:pageName(),dev:(/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop'),
+        model:'',os:'',browser:browserName(),
+        ref:(document.referrer?document.referrer.replace(/^https?:\/\//,'').split('/')[0]:'')});
+
+  (function(){
+    var sent=false;
+    function sendOs(os,model){
+      if(sent) return;
+      if(!os && !model) return;
+      sent=true;
+      var upd={kind:'visit',sid:sid};
+      if(model) upd.model=model;
+      if(os) upd.os=os;
+      post(upd);
     }
-  }catch(e){}
+    try{
+      if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
+        navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(v){
+          sendOs(osFromPlatform(v&&v.platformVersion), (v&&v.model)||'');
+        }).catch(function(){ sendOs(osFromUa(),''); });
+        setTimeout(function(){ sendOs(osFromUa(),''); },1500);
+        return;
+      }
+    }catch(e){}
+    sendOs(osFromUa(),'');
+  })();
 
   function geo(url,map){
-    return fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(function(g){ return map(g); });
+    return fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(map);
   }
   function sendGeo(g){
     if(!g) return;
     if(!(g.country||g.city||g.lat)) return;
-    post({kind:'geo',sid:sid,country:g.country||'',city:g.city||'',lat:g.lat||'',lon:g.lon||''});
+    post({kind:'geo',sid:sid,src:'IP',country:g.country||'',city:g.city||'',lat:g.lat||'',lon:g.lon||''});
   }
-  try{
+  geo('https://ipapi.co/json/',function(g){
+    if(!g||g.error) throw new Error('a');
+    return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
+  }).then(sendGeo).catch(function(){
     geo('https://ipwho.is/',function(g){
-      if(!g||g.success===false) throw new Error('x');
+      if(!g||g.success===false) throw new Error('b');
       return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
     }).then(sendGeo).catch(function(){
-      geo('https://ipapi.co/json/',function(g){
-        if(!g||g.error) throw new Error('y');
+      geo('https://get.geojs.io/v1/ip/geo.json',function(g){
+        if(!g||!g.latitude) throw new Error('c');
         return {country:g.country_code||'',city:g.city||'',lat:g.latitude||'',lon:g.longitude||''};
       }).then(sendGeo).catch(function(){});
     });
-  }catch(e){}
+  });
+
+  // the visitor taps the location button on the page: that grant is the one we record
+  window.bta3Geo=function(lat,lon){
+    if(lat==null||lon==null) return;
+    post({kind:'geo',sid:sid,src:'GPS',lat:(+lat).toFixed(4),lon:(+lon).toFixed(4)});
+  };
 
   function toolName(a){
     var key=a.getAttribute('data-key')||'';
